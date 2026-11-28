@@ -433,9 +433,9 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2611-a92baf073-unix",
+    "verName": "FEXCore-2611-d663eb8ed-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2611-a92baf073/FEXCore-2611-a92baf073-unix.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2611-d663eb8ed/FEXCore-2611-d663eb8ed-unix.wcp"
   },
   {
     "type": "FEXCore",
