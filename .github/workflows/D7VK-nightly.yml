@@ -35,7 +35,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "SHOULD_BUILD=true" >> $GITHUB_ENV
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 | grep -q "d7vk-nightly-$COMMIT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -qx "d7vk-nightly-$COMMIT_HASH"; then
               echo "SHOULD_BUILD=false" >> $GITHUB_ENV
             else
               echo "SHOULD_BUILD=true" >> $GITHUB_ENV
@@ -213,7 +213,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "SHOULD_BUILD=true" >> $GITHUB_ENV
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 | grep -q "d7vk-arm64ec-nightly-$COMMIT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -qx "d7vk-arm64ec-nightly-$COMMIT_HASH"; then
               echo "SHOULD_BUILD=false" >> $GITHUB_ENV
             else
               echo "SHOULD_BUILD=true" >> $GITHUB_ENV

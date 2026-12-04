@@ -171,6 +171,7 @@ jobs:
 
           CXXFLAGS="-Wno-deprecated-enum-enum-conversion" \
           cmake -G Ninja -Wno-dev \
+            -DENABLE_CCACHE=False \
             -DCMAKE_BUILD_TYPE=Release \
             -DCMAKE_C_FLAGS_RELEASE="-O3 -DNDEBUG -g -fno-strict-aliasing -fwrapv" \
             -DCMAKE_CXX_FLAGS_RELEASE="-O3 -DNDEBUG -fno-strict-aliasing -fwrapv" \
@@ -381,7 +382,7 @@ jobs:
           FEXCore build from the latest FEX commit: Wine emulator DLLs cross-
           compiled with llvm-mingw, plus the native aarch64 .so unix libs.
 
-          Ref: ${{ github.event.inputs.fex_ref }}
+          Ref: ${{ github.event.inputs.fex_ref || 'main' }}
           Commit: https://github.com/FEX-Emu/FEX/commit/${{ env.FEX_SHA }}
 
     - name: Cleanup Old Releases

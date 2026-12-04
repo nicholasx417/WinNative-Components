@@ -35,7 +35,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "SHOULD_BUILD=true" >> $GITHUB_ENV
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 | grep -q "dxvk-sarek-nightly-$COMMIT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -qx "dxvk-sarek-nightly-$COMMIT_HASH"; then
               echo "SHOULD_BUILD=false" >> $GITHUB_ENV
             else
               echo "SHOULD_BUILD=true" >> $GITHUB_ENV
@@ -78,7 +78,7 @@ jobs:
         if: env.SHOULD_BUILD == 'true'
         run: |
           cd dxvk
-          ./package-release.sh sarek ../dxvk-built --no-package
+          make OUT=../dxvk-built/dxvk-sarek
 
       - name: Show ccache stats
         if: env.SHOULD_BUILD == 'true'
@@ -238,7 +238,7 @@ jobs:
           if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
             echo "SHOULD_BUILD=true" >> $GITHUB_ENV
           else
-            if gh release list --repo ${{ github.repository }} --limit 100 | grep -q "dxvk-sarek-arm64ec-nightly-$COMMIT_HASH"; then
+            if gh release list --repo ${{ github.repository }} --limit 100 --json tagName --jq '.[].tagName' | grep -qx "dxvk-sarek-arm64ec-nightly-$COMMIT_HASH"; then
               echo "SHOULD_BUILD=false" >> $GITHUB_ENV
             else
               echo "SHOULD_BUILD=true" >> $GITHUB_ENV
