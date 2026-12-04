@@ -141,5 +141,5 @@ The custom build scripts and automated GitHub Actions workflows in this reposito
 ---
 
 <div align="center">
-Maintained by Xnick417, Xnicholas417, and Maxjivi05 for WinNative.
+Maintained by Xnick417, Xnicholas417, and for WinNative.
 </div>
