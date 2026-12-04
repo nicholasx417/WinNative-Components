@@ -1,8 +1,20 @@
 diff --git a/meson.build b/meson.build
-index 7e103d76..7e4bf34f 100644
+index 2d2cbe7..1631eb0 100644
 --- a/meson.build
 +++ b/meson.build
-@@ -207,7 +207,7 @@ glsl_generator = generator(
+@@ -36,7 +36,10 @@ if get_option('build_id')
+   ]
+ endif
+ 
+-dxvk_include_dirs = ['./include']
++dxvk_include_dirs = [
++  './include',
++  './include/native/directx',
++]
+ if fs.is_dir('./include/vulkan/include')
+   dxvk_include_dirs += ['./include/vulkan/include']
+ elif not cpp.check_header('vulkan/vulkan.h')
+@@ -216,7 +219,7 @@ glsl_generator = generator(
  )
  
  dxvk_version = vcs_tag(
@@ -11,11 +23,33 @@ index 7e103d76..7e4bf34f 100644
    input:  'version.h.in',
    output: 'version.h',
  )
+diff --git a/src/d3d11/meson.build b/src/d3d11/meson.build
+index af2b7b2..d20845f 100644
+--- a/src/d3d11/meson.build
++++ b/src/d3d11/meson.build
+@@ -90,6 +90,17 @@ d3d11_dll = shared_library(dxvk_name_prefix+'d3d11', dxgi_common_src + d3d11_src
+   kwargs              : dxvk_so_version,
+ )
+ 
++d3d11on12_dll = shared_library(dxvk_name_prefix+'d3d11on12', dxgi_common_src + d3d11_src + d3d10_src,
++    glsl_generator.process(d3d11_shaders), d3d11_res,
++  dependencies        : d3d11_dxgi_deps + [ dxvk_dep, dxbc_spirv_dep ],
++  include_directories : dxvk_include_path,
++  install             : true,
++  vs_module_defs      : 'd3d11'+def_spec_ext,
++  link_args           : d3d11_ld_args,
++  link_depends        : [ d3d11_link_depends ],
++  kwargs              : dxvk_so_version,
++)
++
+ d3d11_dep = declare_dependency(
+   link_with           : [ d3d11_dll ],
+   include_directories : [ dxvk_include_path ],
 diff --git a/src/dxvk/dxvk_context.cpp b/src/dxvk/dxvk_context.cpp
-index c84cf342..644a004d 100644
+index 28741ea..9c83f1d 100644
 --- a/src/dxvk/dxvk_context.cpp
 +++ b/src/dxvk/dxvk_context.cpp
-@@ -6719,7 +6719,8 @@ namespace dxvk {
+@@ -6812,7 +6812,8 @@ namespace dxvk {
                  DxvkContextFlag::GpIndependentSets);
  
      // Retrieve and bind actual Vulkan pipeline handle
@@ -25,7 +59,7 @@ index c84cf342..644a004d 100644
  
      if (unlikely(!pipelineInfo.handle))
        return false;
-@@ -7514,7 +7515,7 @@ namespace dxvk {
+@@ -7612,7 +7613,7 @@ namespace dxvk {
    }
  
  
@@ -34,25 +68,25 @@ index c84cf342..644a004d 100644
      if (m_flags.test(DxvkContextFlag::GpDirtyRenderTargets)) {
        m_flags.clr(DxvkContextFlag::GpDirtyRenderTargets);
  
-@@ -7552,6 +7553,11 @@ namespace dxvk {
+@@ -7654,6 +7655,11 @@ namespace dxvk {
  
        m_state.om.framebufferInfo = std::move(fbInfo);
  
 +      if (isDraw) {
-+        for (uint32_t i = 0; i < fbInfo.numAttachments(); i++)
-+          fbInfo.getAttachment(i).view->setRtBindingFrameId(m_device->getCurrentFrameId());
++        for (uint32_t i = 0; i < m_state.om.framebufferInfo.numAttachments(); i++)
++          m_state.om.framebufferInfo.getAttachment(i).view->setRtBindingFrameId(m_device->getCurrentFrameId());
 +      }
 +
        m_flags.set(DxvkContextFlag::GpDirtyPipelineState);
      } else if (m_flags.test(DxvkContextFlag::GpRenderPassNeedsFlush)) {
        // End render pass to flush pending resolves
-@@ -7559,6 +7565,14 @@ namespace dxvk {
+@@ -7661,6 +7667,14 @@ namespace dxvk {
      }
    }
  
 +  bool DxvkContext::checkAsyncCompilationCompat() const {
 +    for (uint32_t i = 0; i < m_state.om.framebufferInfo.numAttachments(); i++) {
-+      const auto& [view] = m_state.om.framebufferInfo.getAttachment(i);
++      const auto& view = m_state.om.framebufferInfo.getAttachment(i).view;
 +      if (!view->getRtBindingAsyncCompilationCompat())
 +        return false;
 +    }
@@ -61,7 +95,7 @@ index c84cf342..644a004d 100644
  
    bool DxvkContext::flushDeferredClear(
      const DxvkImage&              image,
-@@ -8169,7 +8183,7 @@ namespace dxvk {
+@@ -8262,7 +8276,7 @@ namespace dxvk {
      // End render pass if there are pending resolves
      if (m_flags.any(DxvkContextFlag::GpDirtyRenderTargets,
                      DxvkContextFlag::GpRenderPassNeedsFlush))
@@ -71,10 +105,10 @@ index c84cf342..644a004d 100644
      if (m_flags.test(DxvkContextFlag::GpXfbActive)) {
        // If transform feedback is active and there is a chance that we might
 diff --git a/src/dxvk/dxvk_context.h b/src/dxvk/dxvk_context.h
-index 1867f12f..94a94eae 100644
+index df247b9..75b736d 100644
 --- a/src/dxvk/dxvk_context.h
 +++ b/src/dxvk/dxvk_context.h
-@@ -1734,7 +1734,7 @@ namespace dxvk {
+@@ -1725,7 +1725,7 @@ namespace dxvk {
      DxvkFramebufferInfo makeFramebufferInfo(
        const DxvkRenderTargets&      renderTargets);
  
@@ -83,7 +117,7 @@ index 1867f12f..94a94eae 100644
      
      bool flushDeferredClear(
        const DxvkImage&              image,
-@@ -1874,6 +1874,8 @@ namespace dxvk {
+@@ -1860,6 +1860,8 @@ namespace dxvk {
      Rc<DxvkSampler> createBlitSampler(
              VkFilter                  filter);
  
@@ -93,10 +127,10 @@ index 1867f12f..94a94eae 100644
        const DxvkGraphicsPipelineShaders&  shaders);
  
 diff --git a/src/dxvk/dxvk_graphics.cpp b/src/dxvk/dxvk_graphics.cpp
-index 0c4ab96d..33a7396d 100644
+index e3f110d..1a37080 100644
 --- a/src/dxvk/dxvk_graphics.cpp
 +++ b/src/dxvk/dxvk_graphics.cpp
-@@ -1081,7 +1081,8 @@ namespace dxvk {
+@@ -1107,7 +1107,8 @@ namespace dxvk {
  
  
    DxvkGraphicsPipelineHandle DxvkGraphicsPipeline::getPipelineHandle(
@@ -106,7 +140,7 @@ index 0c4ab96d..33a7396d 100644
      DxvkGraphicsPipelineInstance* instance = this->findInstance(state);
  
      if (unlikely(!instance)) {
-@@ -1089,11 +1090,22 @@ namespace dxvk {
+@@ -1115,11 +1116,22 @@ namespace dxvk {
        if (!this->validatePipelineState(state, true))
          return DxvkGraphicsPipelineHandle();
  
@@ -130,7 +164,7 @@ index 0c4ab96d..33a7396d 100644
          // Keep pipeline object locked, at worst we're going to stall
          // a state cache worker and the current thread needs priority.
          bool canCreateBasePipeline = this->canCreateBasePipeline(state);
-@@ -1128,7 +1140,7 @@ namespace dxvk {
+@@ -1154,7 +1166,7 @@ namespace dxvk {
  
        // Do not compile if this pipeline can be fast linked. This essentially
        // disables the state cache for pipelines that do not benefit from it.
@@ -139,20 +173,27 @@ index 0c4ab96d..33a7396d 100644
          return;
  
        // Prevent other threads from adding new instances and check again
-@@ -1420,6 +1432,8 @@ namespace dxvk {
+@@ -1461,6 +1473,7 @@ namespace dxvk {
        entry.first->second.pipeline = handle;
-       entry.first->second.status.store(status, std::memory_order_release);
+       entry.first->second.status.store(status);
  
 +      m_async = false;
-+
        return handle;
      } else {
        // Pipeline already exists. Busy-wait until status becomes something
+@@ -1472,6 +1485,7 @@ namespace dxvk {
+         return status != VK_NOT_READY;
+       });
+ 
++      m_async = false;
+       return entry.first->second.pipeline;
+     }
+   }
 diff --git a/src/dxvk/dxvk_graphics.h b/src/dxvk/dxvk_graphics.h
-index 41c606c2..b990f797 100644
+index 5deb78f..1015232 100644
 --- a/src/dxvk/dxvk_graphics.h
 +++ b/src/dxvk/dxvk_graphics.h
-@@ -563,11 +563,13 @@ namespace dxvk {
+@@ -586,11 +586,13 @@ namespace dxvk {
       * Retrieves a pipeline handle for the given pipeline
       * state. If necessary, a new pipeline will be created.
       * \param [in] state Pipeline state vector
@@ -168,7 +209,7 @@ index 41c606c2..b990f797 100644
      /**
       * \brief Compiles a pipeline
       * 
-@@ -630,6 +632,10 @@ namespace dxvk {
+@@ -653,6 +655,10 @@ namespace dxvk {
  
      alignas(CACHE_LINE_SIZE)
      dxvk::mutex                                   m_mutex;
@@ -180,7 +221,7 @@ index 41c606c2..b990f797 100644
        DxvkGraphicsPipelineStateInfo,
        DxvkGraphicsPipelineInstance>               m_pipelines;
 diff --git a/src/dxvk/dxvk_image.h b/src/dxvk/dxvk_image.h
-index 5dac215c..536f8edb 100644
+index 5dac215..536f8ed 100644
 --- a/src/dxvk/dxvk_image.h
 +++ b/src/dxvk/dxvk_image.h
 @@ -275,6 +275,37 @@ namespace dxvk {
@@ -232,7 +273,7 @@ index 5dac215c..536f8edb 100644
  
      void updateViews();
 diff --git a/src/dxvk/dxvk_options.cpp b/src/dxvk/dxvk_options.cpp
-index a18d7c4a..126e3771 100644
+index ed52368..c8d6184 100644
 --- a/src/dxvk/dxvk_options.cpp
 +++ b/src/dxvk/dxvk_options.cpp
 @@ -3,6 +3,7 @@
@@ -244,10 +285,10 @@ index a18d7c4a..126e3771 100644
      enableMemoryDefrag    = config.getOption<Tristate>("dxvk.enableMemoryDefrag",     Tristate::Auto);
      numCompilerThreads    = config.getOption<int32_t> ("dxvk.numCompilerThreads",     0);
 diff --git a/src/dxvk/dxvk_options.h b/src/dxvk/dxvk_options.h
-index 71deb596..dd07a52e 100644
+index 994fa9e..195ab7d 100644
 --- a/src/dxvk/dxvk_options.h
 +++ b/src/dxvk/dxvk_options.h
-@@ -35,6 +35,9 @@ namespace dxvk {
+@@ -36,6 +36,9 @@ namespace dxvk {
      /// Enables pipeline lifetime tracking
      Tristate trackPipelineLifetime = Tristate::Auto;
  
@@ -257,5 +298,3 @@ index 71deb596..dd07a52e 100644
      /// Shader-related options
      Tristate useRawSsbo = Tristate::Auto;
  
--- 
-2.53.0
