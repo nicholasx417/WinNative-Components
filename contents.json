@@ -7,9 +7,9 @@
   },
   {
     "type": "Box64",
-    "verName": "Box64-0.4.5-57791f656",
+    "verName": "Box64-0.4.5-e27380364",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/box64-nightly-0.4.5-57791f656/Box64-0.4.5-57791f656.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/box64-nightly-0.4.5-e27380364/Box64-0.4.5-e27380364.wcp"
   },
   {
     "type": "Box64",
@@ -85,15 +85,15 @@
   },
   {
     "type": "D7VK",
-    "verName": "D7vk-3.2.1-66c9ab193",
+    "verName": "D7vk-3.2.1-arm64ec-ee4fc6bda",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/d7vk-nightly-66c9ab193/D7vk-3.2.1-66c9ab193.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/d7vk-arm64ec-nightly-ee4fc6bda/D7vk-3.2.1-arm64ec-ee4fc6bda.wcp"
   },
   {
     "type": "D7VK",
-    "verName": "D7vk-3.2.1-arm64ec-66c9ab193",
+    "verName": "D7vk-3.2.1-ee4fc6bda",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/d7vk-arm64ec-nightly-66c9ab193/D7vk-3.2.1-arm64ec-66c9ab193.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/d7vk-nightly-ee4fc6bda/D7vk-3.2.1-ee4fc6bda.wcp"
   },
   {
     "type": "D7VK",
@@ -217,33 +217,33 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-Sarek-arm64ec-1.15.0-7784c288",
+    "verName": "Dxvk-Sarek-arm64ec-1.15.0-b0200a9e",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-arm64ec-nightly-7784c288/Dxvk-Sarek-arm64ec-1.15.0-7784c288.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-arm64ec-nightly-b0200a9e/Dxvk-Sarek-arm64ec-1.15.0-b0200a9e.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2.1-gplasync-104cf5c7",
+    "verName": "Dxvk-3.2.1-gplasync-a7345f71",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-nightly-104cf5c7/Dxvk-3.2.1-gplasync-104cf5c7.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-nightly-a7345f71/Dxvk-3.2.1-gplasync-a7345f71.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2.1-pre-regress-104cf5c7",
+    "verName": "Dxvk-3.2.1-pre-regress-a7345f71",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-pre-regress-nightly-104cf5c7/Dxvk-3.2.1-pre-regress-104cf5c7.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-pre-regress-nightly-a7345f71/Dxvk-3.2.1-pre-regress-a7345f71.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2.1-arm64ec-104cf5c7",
+    "verName": "Dxvk-3.2.1-arm64ec-a7345f71",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-arm64ec-nightly-104cf5c7/Dxvk-3.2.1-arm64ec-104cf5c7.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-arm64ec-nightly-a7345f71/Dxvk-3.2.1-arm64ec-a7345f71.wcp"
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-3.2.1-arm64ec-pre-regress-104cf5c7",
+    "verName": "Dxvk-3.2.1-arm64ec-pre-regress-a7345f71",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-arm64ec-pre-regress-nightly-104cf5c7/Dxvk-3.2.1-arm64ec-pre-regress-104cf5c7.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-arm64ec-pre-regress-nightly-a7345f71/Dxvk-3.2.1-arm64ec-pre-regress-a7345f71.wcp"
   },
   {
     "type": "DXVK",
@@ -373,9 +373,9 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-Sarek-1.15.0-7784c288",
+    "verName": "Dxvk-Sarek-1.15.0-b0200a9e",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-nightly-7784c288/Dxvk-Sarek-1.15.0-7784c288.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-nightly-b0200a9e/Dxvk-Sarek-1.15.0-b0200a9e.wcp"
   },
   {
     "type": "DXVK",
@@ -445,15 +445,15 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-7a1cbc125",
+    "verName": "FEXCore-2612-8e471a8be",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-nightly-2612-7a1cbc125/FEXCore-2612-7a1cbc125.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-nightly-2612-8e471a8be/FEXCore-2612-8e471a8be.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-7a1cbc125-unix",
+    "verName": "FEXCore-2612-8e471a8be-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2612-7a1cbc125/FEXCore-2612-7a1cbc125-unix.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2612-8e471a8be/FEXCore-2612-8e471a8be-unix.wcp"
   },
   {
     "type": "FEXCore",
