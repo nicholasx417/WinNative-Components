@@ -217,9 +217,9 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-Sarek-arm64ec-1.15.0-b0200a9e",
+    "verName": "Dxvk-Sarek-arm64ec-1.15.0-5d3fc4e6",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-arm64ec-nightly-b0200a9e/Dxvk-Sarek-arm64ec-1.15.0-b0200a9e.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-arm64ec-nightly-5d3fc4e6/Dxvk-Sarek-arm64ec-1.15.0-5d3fc4e6.wcp"
   },
   {
     "type": "DXVK",
@@ -373,9 +373,9 @@
   },
   {
     "type": "DXVK",
-    "verName": "Dxvk-Sarek-1.15.0-b0200a9e",
+    "verName": "Dxvk-Sarek-1.15.0-5d3fc4e6",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-nightly-b0200a9e/Dxvk-Sarek-1.15.0-b0200a9e.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/dxvk-sarek-nightly-5d3fc4e6/Dxvk-Sarek-1.15.0-5d3fc4e6.wcp"
   },
   {
     "type": "DXVK",
@@ -445,15 +445,15 @@
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-77f89219b",
+    "verName": "FEXCore-2612-b90febffe",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-nightly-2612-77f89219b/FEXCore-2612-77f89219b.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-nightly-2612-b90febffe/FEXCore-2612-b90febffe.wcp"
   },
   {
     "type": "FEXCore",
-    "verName": "FEXCore-2612-77f89219b-unix",
+    "verName": "FEXCore-2612-b90febffe-unix",
     "verCode": "0",
-    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2612-77f89219b/FEXCore-2612-77f89219b-unix.wcp"
+    "remoteUrl": "https://github.com/nicholasx417/WinNative-Components/releases/download/fex-unix-2612-b90febffe/FEXCore-2612-b90febffe-unix.wcp"
   },
   {
     "type": "FEXCore",
